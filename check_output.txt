@@ -1,0 +1,46 @@
+﻿============================================================
+CHECK 1: First 10 (image_path, species_label, behaviour_label)
+============================================================
+  Brahming Kite_0001.jpg                              species=Brahming Kite              behaviour=perching (idx=0)
+  Brahming Kite_0002.jpg                              species=Brahming Kite              behaviour=perching (idx=0)
+  Brahming Kite_0003.jpg                              species=Brahming Kite              behaviour=perching (idx=0)
+  Brahming Kite_0004.jpg                              species=Brahming Kite              behaviour=perching (idx=0)
+  Brahming Kite_0006.jpg                              species=Brahming Kite              behaviour=perching (idx=0)
+  Brahming Kite_0007.jpg                              species=Brahming Kite              behaviour=perching (idx=0)
+  Brahming Kite_0008.jpg                              species=Brahming Kite              behaviour=perching (idx=0)
+  Brahming Kite_0009.jpg                              species=Brahming Kite              behaviour=perching (idx=0)
+  Brahming Kite_0010.jpg                              species=Brahming Kite              behaviour=perching (idx=0)
+  Brahming Kite_0011.jpg                              species=Brahming Kite              behaviour=perching (idx=0)
+
+============================================================
+CHECK 2: Class distribution (behaviour) in training data
+============================================================
+
+--- data/splits/train/ ---
+  perching                  1012  ( 63.4%)  ###############################################################
+  soaring                    124  (  7.8%)  #######
+  ground_foraging            118  (  7.4%)  #######
+  diving_stooping            132  (  8.3%)  ########
+  scavenging                 100  (  6.3%)  ######
+  kleptoparasitism           109  (  6.8%)  ######
+  TOTAL                     1595
+
+--- dataset_birds/ ---
+  perching                   556  ( 43.0%)  ###########################################
+  soaring                    160  ( 12.4%)  ############
+  ground_foraging            153  ( 11.8%)  ###########
+  diving_stooping            159  ( 12.3%)  ############
+  scavenging                 127  (  9.8%)  #########
+  kleptoparasitism           138  ( 10.7%)  ##########
+  TOTAL                     1293
+
+Imbalance ratio (max/min): 10.1x
+WARNING: Class imbalance >= 3x detected! Weighted loss needed.
+
+  FALLBACK to perching: Brahming Kite_0001.jpg
+  FALLBACK to perching: Brahming Kite_0002.jpg
+  FALLBACK to perching: Brahming Kite_0003.jpg
+  FALLBACK to perching: Brahming Kite_0004.jpg
+  FALLBACK to perching: Brahming Kite_0006.jpg
+
+  Total images defaulting to 'perching' (no behaviour in filename): 876

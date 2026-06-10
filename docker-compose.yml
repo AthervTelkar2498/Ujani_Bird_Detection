@@ -1,0 +1,26 @@
+version: '3.8'
+
+# PakshiDrishti — Docker Compose
+# MongoDB service for data persistence
+# Note: AI inference (backend) runs natively on Windows for GPU access
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: pakshidrishti-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: pakshidrishti
+    networks:
+      - pakshidrishti-net
+
+networks:
+  pakshidrishti-net:
+    driver: bridge
+
+volumes:
+  mongo_data:

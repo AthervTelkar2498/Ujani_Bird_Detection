@@ -1,0 +1,36 @@
+﻿python : 2026-03-15 23:09:51,468 INFO PakshiDataset 
+[val]: 184 samples found
+At line:1 char:1
++ python eval_model.py 2>&1 | Out-File -Encoding utf8 
+eval_out.txt
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-03-15  
+   23:0...4 samples found:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-03-15 23:09:53,339 INFO ============================
+================================
+2026-03-15 23:09:53,339 INFO FINAL EVALUATION ù 
+Per-Class Behaviour Accuracy
+2026-03-15 23:09:53,340 INFO ============================
+================================
+2026-03-15 23:09:53,340 INFO CLASS                    
+CORRECT   TOTAL   ACC(%)
+2026-03-15 23:09:53,340 INFO 
+------------------------------------------------
+2026-03-15 23:09:53,340 INFO perching                    
+  16      92    17.4%
+2026-03-15 23:09:53,340 INFO soaring                     
+  13      23    56.5%
+2026-03-15 23:09:53,340 INFO ground_foraging             
+   4      22    18.2%
+2026-03-15 23:09:53,340 INFO diving_stooping             
+   2      12    16.7%
+2026-03-15 23:09:53,340 INFO scavenging                  
+   8      17    47.1%
+2026-03-15 23:09:53,340 INFO kleptoparasitism            
+   1      18     5.6%
+2026-03-15 23:09:53,340 INFO 
+------------------------------------------------
+2026-03-15 23:09:53,340 INFO OVERALL                     
+  44     184    23.9%
