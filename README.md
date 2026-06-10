@@ -24,6 +24,29 @@ To solve this, we implemented an **Auto-Relabeling pipeline using OpenAI's CLIP*
 
 Our core innovation is a **3-Stage Hybrid AI Pipeline** (Detection → Tracking → Classification) that processes 1280x720 drone frames down to rich MongoDB analytics, served to a React live dashboard.
 
+```mermaid
+graph TD
+    A[Drone Video Frame<br>1280x720] --> B[Stage 1: YOLOv8-S<br>Detection]
+    B -->|Bounding Box & Confidence| C[Stage 2: ByteTrack<br>Multi-Object Tracking]
+    C -->|Track ID & Velocity| D[Crop & Preprocess<br>224x224 RGB]
+    D --> E[Stage 3: PakshiBirdNet<br>Custom Dual-Head CNN]
+    
+    E -->|Head 1| F[Species ID<br>e.g. Greater Spotted Eagle]
+    E -->|Head 2| G[Behaviour ID<br>e.g. Soaring]
+    
+    F --> H[Confidence Fusion]
+    G --> H
+    B -.->|YOLO Confidence| H
+    
+    H --> I[(MongoDB<br>21 Metadata Fields)]
+    I --> J[React Live Dashboard<br>Polls every 15s]
+    
+    classDef model fill:#2b2d42,color:#fff,stroke:#8d99ae,stroke-width:2px;
+    classDef db fill:#003049,color:#fff,stroke:#d62828,stroke-width:2px;
+    class B,C,E model;
+    class I db;
+```
+
 1. **Stage 1: Detection (YOLOv8-S)**
    - **Role:** Finds all birds in the frame.
    - **Details:** Uses Ultralytics YOLOv8-S (pretrained on COCO class 14) to output bounding boxes `[x1, y1, x2, y2]` and confidence scores. Filters at a 0.45 threshold.
@@ -35,6 +58,28 @@ Our core innovation is a **3-Stage Hybrid AI Pipeline** (Detection → Tracking 
 3. **Stage 3: Classification (PakshiBirdNet)**
    - **Role:** Our **Custom Dual-Head CNN** (2.1M parameters). 
    - **Details:** A custom-built architecture with 4 Convolutional Blocks ending in Global Average Pooling. The single backbone splits into two linear heads:
+
+```mermaid
+flowchart LR
+    In[Input<br>224x224x3] --> C1[Conv Block 1<br>112x112x32]
+    C1 --> C2[Conv Block 2<br>56x56x64]
+    C2 --> C3[Conv Block 3<br>28x28x128]
+    C3 --> C4[Conv Block 4<br>14x14x256]
+    C4 --> GAP[Global Avg Pool<br>+ Dropout 0.5]
+    GAP --> FC[FC Layer<br>256 -> 128]
+    
+    FC --> H1[Species Head<br>Linear 128 -> N Species]
+    FC --> H2[Behaviour Head<br>Linear 128 -> 6 Behaviours]
+    
+    H1 --> Out1((Species<br>Softmax))
+    H2 --> Out2((Behaviour<br>Softmax))
+    
+    classDef layers fill:#118ab2,color:#fff,stroke:#073b4c,stroke-width:2px;
+    classDef head fill:#ef476f,color:#fff,stroke:#073b4c,stroke-width:2px;
+    class C1,C2,C3,C4,GAP,FC layers;
+    class H1,H2 head;
+```
+
      - **Species Head:** Predicts the bird species (scalable up to 25 species just by changing a constructor parameter).
      - **Behaviour Head:** Predicts 6 behaviours (perching, soaring, ground_foraging, diving_stooping, scavenging, kleptoparasitism).
    - **Confidence Fusion:** We merge YOLO confidence and Species confidence (`0.6 * YOLO_conf + 0.4 * Species_conf`) to yield a final definitive score.
