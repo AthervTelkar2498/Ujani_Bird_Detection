@@ -4,12 +4,21 @@ test_outputs/
 models_weights/
 *.jpg
 *.jpeg
-*.png
 *.mp4
 *.avi
 *.mov
+
+# Block all PNGs EXCEPT docs/images/ (for README screenshots)
+*.png
+!docs/images/*.png
+
+# Reports, PPTs, PDFs
 *.pdf
 *.pptx
+*.ppt
+*.docx
+*.xlsx
+Project Report/
 
 # Large Model Files
 *.pt
@@ -28,3 +37,9 @@ env/
 frontend/node_modules/
 frontend/dist/
 .DS_Store
+
+# Generated scripts
+generate_report.py
+
+# MongoDB data
+mongo_data/
